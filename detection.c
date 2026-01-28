@@ -28,47 +28,37 @@ makeBadLampList(const unsigned char *rMap,
                 size_t *outBytes,unsigned int *sum,unsigned int *Rcount,unsigned int *Gcount,unsigned int *Bcount) /* 返回长度 */
 {
     /* 1. 统计坏灯个数（每个通道独立计一次） */
-   unsigned char mask;
-   unsigned int badCnt = 0;
-   unsigned int cr=0,cb=0,cg=0;
+    unsigned int badCnt = 0;
+   unsigned int rc=0,rb=0,rg=0;
     for (unsigned idx = 0; idx < rows * cols; ++idx)
     {
-		mask = 0;//
-		if (rMap[idx]) mask |= 0x01;
-		if (gMap[idx]) mask |= 0x02;
-		if (bMap[idx]) mask |= 0x04;
-		if (mMap[idx]) mask |= 0x08;
-		if (mask != 0)
+        if (rMap[idx])
 		{	
-			++badCnt;
-		}
-	    if (rMap[idx])
-		{	
-			cr++;	
-          //  ++badCnt;
+			rc++;	
+            ++badCnt;
 		}
         if (gMap[idx])
 		{
-			cg++;
-          //  ++badCnt;
+			rg++;
+            ++badCnt;
 		}
         if (bMap[idx])
 		{
-			cb++;
-         //   ++badCnt;
+			rb++;
+            ++badCnt;
 		}
         if (mMap[idx])
 		{
-          ///  ++badCnt;
+            ++badCnt;
 		}
     }
 
     /* 2. 申请结果缓冲：2 字节计数 + N * 5 字节 */
     size_t bufSz = 2 + badCnt * 5;
 	*sum=badCnt;
-	*Rcount=cr;
-	*Gcount=cg;
-	*Bcount=cb;
+	*Rcount=rc;
+	*Gcount=rg;
+	*Bcount=rb;
     unsigned char *out = (unsigned char *)malloc(bufSz * sizeof(unsigned char));
     if (!out)
     {
@@ -82,36 +72,22 @@ makeBadLampList(const unsigned char *rMap,
 
     /* 4. 逐像素、逐通道写入坐标与通道号 */
     size_t ofs = 2;
-	
     for (unsigned x = 0; x < rows; ++x)
     {
         for (unsigned y = 0; y < cols; ++y)
         {
             unsigned idx = x * cols + y;
             unsigned yOut = (startMode == 0) ? y : (cols - 1 - y);
-			mask = 0;//
-			if (rMap[idx]) mask |= 0x01;
-			if (gMap[idx]) mask |= 0x02;
-			if (bMap[idx]) mask |= 0x04;
-			if (mMap[idx]) mask |= 0x08;
-			if (mask != 0)
-			{
-				out[ofs++] = (x >> 8) & 0xFF;
-				out[ofs++] = x & 0xFF;
-				out[ofs++] = (yOut >> 8) & 0xFF;
-				out[ofs++] = yOut & 0xFF;
-				out[ofs++] = mask;
-			}
-           /* if (rMap[idx])
-            {/ / R 坏灯 
+            if (rMap[idx])
+            { /* R 坏灯 */
                 out[ofs++] = (x >> 8) & 0xFF;
                 out[ofs++] = x & 0xFF;
                 out[ofs++] = (yOut >> 8) & 0xFF;
                 out[ofs++] = yOut & 0xFF;
-                out[ofs++] = 0x01; // 通道号 
+                out[ofs++] = 0x01; /* 通道号 */
             }
             if (gMap[idx])
-            { // G 坏灯 
+            { /* G 坏灯 */
                 out[ofs++] = (x >> 8) & 0xFF;
                 out[ofs++] = x & 0xFF;
                 out[ofs++] = (yOut >> 8) & 0xFF;
@@ -119,7 +95,7 @@ makeBadLampList(const unsigned char *rMap,
                 out[ofs++] = 0x02;
             }
             if (bMap[idx])
-            { // B 坏灯 
+            { /* B 坏灯 */
                 out[ofs++] = (x >> 8) & 0xFF;
                 out[ofs++] = x & 0xFF;
                 out[ofs++] = (yOut >> 8) & 0xFF;
@@ -127,13 +103,13 @@ makeBadLampList(const unsigned char *rMap,
                 out[ofs++] = 0x03;
             }
             if (mMap[idx])
-            { // 电气故障 
+            { /* 电气故障 */
                 out[ofs++] = (x >> 8) & 0xFF;
                 out[ofs++] = x & 0xFF;
                 out[ofs++] = (yOut >> 8) & 0xFF;
                 out[ofs++] = yOut & 0xFF;
                 out[ofs++] = 0x04;
-            }*/
+            }
         }
     }
     *outBytes = bufSz;
