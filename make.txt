@@ -1,0 +1,44 @@
+export PATH=/media/gcc-linaro-5.3.1-2016.05-x86_64_aarch64-linux-gnu/aarch64-linux-gnu/bin:$PATH
+
+aarch64-linux-gnu-gcc -static -o libusb usbtest.c -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a  -lpthread -lm
+
+
+aarch64-linux-gnu-g++ -static -std=c++11 -o usbcomm mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp usbcomm.cpp -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a  -lpthread
+
+export PATH=/media/gcc-linaro-5.3.1-2016.05-x86_64_aarch64-linux-gnu/aarch64-linux-gnu/bin:$PATH
+
+
+
+
+aarch64-linux-gnu-g++ -static -std=c++11 -o usbcomm mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp usbcomm.cpp msg_que.c sockets.h -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a  -lpthread
+
+
+aarch64-linux-gnu-g++ -static -std=c++11 -o usbcomm mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp usbcomm.cpp msg_que.c detection.c sockets.c -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a  -lpthread
+
+##add the light sensor
+aarch64-linux-gnu-g++ -static -std=c++11 -o hwService mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp usbcomm.cpp lightsensor.c msg_que.c detection.c sockets.c -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a  -lpthread
+
+##add the serial smartmodel
+aarch64-linux-gnu-g++ -static -std=c++11 -o hwService mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp usbcomm.cpp lightsensor.c msg_que.c detection.c sockets.c serial.c -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a  -lpthread
+
+#add serialnmuber
+aarch64-linux-gnu-g++ -static -std=c++11 -o hwService mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp usbcomm.cpp lightsensor.c msg_que.c detection.c sockets.c serial.c auth_crypt.c -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a  -lpthread
+
+#add sqlite
+aarch64-linux-gnu-g++ -static -std=c++11 -o hwService mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp usbcomm.cpp lightsensor.c msg_que.c detection.c sockets.c serial.c auth_crypt.c sqliteComm.c -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a ./lib/libsqlite3.a -lpthread -ldl
+
+
+#mClockService
+aarch64-linux-gnu-g++ -static -std=c++11 -o mClockService ntp.c ntp.h mclock.c  dictionary.c iniparser.c dictionary.h iniparser.h -pthread
+
+aarch64-linux-gnu-g++ -static -std=c++11 -o mClockService ntp.c ntp.h mclock.c  dictionary.c iniparser.c dictionary.h iniparser.h -pthread ./libsahremem.a
+
+
+aarch64-linux-gnu-g++ -static -std=c++11 -o hwService mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp nvc_ins_dat.h nvc_ins_service.cpp nvc_ins_service.h usbcomm.cpp lightsensor.c msg_que.c detection.c sockets.c serial.c auth_crypt.c sqliteComm.c msg_udp.c msg_udp.h  -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a ./lib/libsqlite3.a -lpthread -ldl
+
+aarch64-linux-gnu-g++ -static -std=c++11 -o hwService mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp nvc_ins_dat.h nvc_ins_service.cpp nvc_ins_service.h usbcomm.cpp lightsensor.c msg_que.c detection.c sockets.c serial.c auth_crypt.c sqliteComm.c msg_udp.c msg_udp.h ntp.c hash.c shm_key_value.c -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a ./lib/libsqlite3.a ./libsharemem.a -lpthread -ldl
+
+
+aarch64-linux-gnu-g++ -static -std=c++11 -o hwService mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp nvc_ins_dat.h nvc_ins_service.cpp nvc_ins_service.h usbcomm.cpp lightsensor.c msg_que.c detection.c sockets.c serial.c auth_crypt.c sqliteComm.c redis_client.c redis_client.h get_ntp_info.c get_ntp_info.h smartModule.c msg_udp.c msg_udp.h ntp.c hash.c shm_key_value.c -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a ./lib/libsqlite3.a ./libsharemem.a -lpthread -ldl -lrt -L. -lhiredis64 
+
+

@@ -1,0 +1,1 @@
+aarch64-linux-gnu-g++ -static -std=c++11 -o hwService mc_utils.cpp nvc_dev_comm.cpp nvc_usb_access.cpp vcm_attributes.cpp usbcomm.cpp lightsensor.c msg_que.c detection.c sockets.c serial.c auth_crypt.c sqliteComm.c sqliteComm.h -L/system/opt/libsub/include/libusb-1.0  /system/opt/libsub/lib/libusb-1.0.a ./lib/libsqlite3.a -lpthread -ldl
